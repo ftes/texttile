@@ -160,7 +160,7 @@ variable stops the app at boot with a message that names it.
 | `SECRET_KEY_BASE`  | yes              | none                        | signs cookies; generate with `mix phx.gen.secret`   |
 | `PHX_HOST`         | yes              | `example.com`               | public hostname                                     |
 | `PORT`             | no               | `4000`                      | HTTP port                                           |
-| `MAIL_ADAPTER`     | no               | local preview mailbox       | `resend`, `postmark`, `brevo`, `smtp`, or `ses`     |
+| `MAIL_ADAPTER`     | no               | local preview mailbox       | `lettermint`, `resend`, `postmark`, `brevo`, `smtp`, or `ses` |
 | `MAIL_FROM`        | no               | `texttile@PHX_HOST`         | sender address for outgoing mail                    |
 | `CLIENT_IP_HEADER` | no               | none, the socket address    | header a trusted proxy writes, e.g. `x-real-ip`     |
 
@@ -171,6 +171,7 @@ mail goes to a preview mailbox (`/dev/mailbox`, development only).
 
 | `MAIL_ADAPTER` | Variables                                                                         |
 | -------------- | --------------------------------------------------------------------------------- |
+| `lettermint`   | `LETTERMINT_API_TOKEN`                                                            |
 | `resend`       | `RESEND_API_KEY`                                                                  |
 | `postmark`     | `POSTMARK_API_KEY`                                                                |
 | `brevo`        | `BREVO_API_KEY`                                                                   |
@@ -761,8 +762,8 @@ make db-pull
 
 ## Development
 
-Requires Elixir 1.19+, Erlang/OTP 28+, Node.js (for browser tests), and ffmpeg
-(for the video conversion; `make tools` installs it).
+Requires Elixir 1.19+, Erlang/OTP 28+, Node.js (for the asset packages and
+the JS tests), and ffmpeg (for the video conversion; `make tools` installs it).
 
 ```sh
 make tools       # install the command line tools: ffmpeg and ffprobe
@@ -824,7 +825,8 @@ are the exception the tool cannot see by itself: they are listed in
 
 `AGENTS.md` holds the permanent rules of this repository: branches, worktrees,
 versioning, tests, and the words to use. `PHOENIX.md` is the framework guide.
-`IMPORT.md` is the bundle format contract.
+`IMPORT.md` is the bundle format contract. `DESIGN.md` holds the visual rules
+and the log of visual regressions.
 
 ## License
 
